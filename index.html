@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="wr8WMVDIMrMvtfYCXKDarYNzXUI2-cwwDS1BPgPgEhc" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieHub — Artisanal Dining & Smart Ordering</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Countdown Offer Banner -->
+    <div class="offer-banner py-2 px-3 text-center">
+        <div class="container d-flex flex-wrap justify-content-center align-items-center gap-2">
+            <span class="badge bg-warning text-dark fw-bold px-2 py-1" data-i18n="offer_badge">FLASH DEAL</span>
+            <span class="small fw-medium" data-i18n="offer_text">Use code <strong>FOODIE10</strong> for 10% OFF! Offer ends in:</span>
+            <div class="countdown-pills d-inline-flex gap-1 align-items-center fw-bold font-monospace small">
+                <span id="cdHours">02</span>h :
+                <span id="cdMins">45</span>m :
+                <span id="cdSecs">00</span>s
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Sticky Navbar -->
+    <nav class="navbar navbar-expand-xl sticky-top custom-navbar" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 flex-shrink-0" href="#home">
+                <span class="brand-icon"><i class="bi bi-fire"></i></span>
+                <span class="brand-text">Foodie<span>Hub</span></span>
+            </a>
+
+            <!-- Mobile & Tablet Action Controls -->
+            <div class="d-flex align-items-center gap-2 d-xl-none">
+                <button class="btn btn-icon-pill fw-semibold" id="langToggleMobile" title="Switch Language">தமிழ்</button>
+                <button class="btn btn-icon-pill" id="themeToggleMobile" aria-label="Toggle Theme">
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+                <button class="btn btn-cart-trigger position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Open Cart">
+                    <i class="bi bi-bag-heart-fill"></i>
+                    <span class="cart-badge" id="mobileCartBadge">0</span>
+                </button>
+                <button class="navbar-toggler border-0 shadow-none px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-label="Toggle Navigation">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav mx-auto my-2 my-xl-0 gap-xl-1 align-items-xl-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav_home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specials" data-i18n="nav_specials">Specials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu" data-i18n="nav_menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tracking" data-i18n="nav_track">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+                </ul>
+
+                <!-- Desktop Controls -->
+                <div class="d-none d-xl-flex align-items-center gap-2 flex-shrink-0">
+                    <button class="btn btn-loyalty-pill d-flex align-items-center gap-1 text-nowrap" data-bs-toggle="modal" data-bs-target="#loyaltyModal" title="Loyalty Rewards">
+                        <i class="bi bi-award-fill text-warning"></i>
+                        <span id="navPoints">150</span> pts
+                        <span class="badge bg-warning text-dark ms-1" id="navTierBadge">Silver</span>
+                    </button>
+
+                    <button class="btn btn-icon-pill" data-bs-toggle="modal" data-bs-target="#qrModal" title="Digital QR Menu">
+                        <i class="bi bi-qr-code-scan"></i>
+                    </button>
+
+                    <button class="btn btn-icon-pill position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" title="Saved Wishlist">
+                        <i class="bi bi-heart-fill text-danger"></i>
+                        <span class="mini-badge" id="wishlistBadge">0</span>
+                    </button>
+
+                    <button class="btn btn-icon-pill fw-semibold px-3 text-nowrap" id="langToggleDesktop">தமிழ்</button>
+
+                    <button class="btn btn-icon-pill" id="themeToggleDesktop" aria-label="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </button>
+
+                    <button class="btn btn-outline-accent btn-sm px-3 py-2 rounded-pill fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#reservationModal" data-i18n="btn_book">
+                        Book Table
+                    </button>
+
+                    <button class="btn btn-cart-trigger position-relative text-nowrap" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="bi bi-bag-check-fill me-1"></i>
+                        <span data-i18n="btn_cart">Cart</span>
+                        <span class="cart-badge" id="desktopCartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section scroll-target" id="home">
+        <div class="hero-bg-zoom"></div>
+        <div class="hero-overlay"></div>
+        <div class="container position-relative z-2 py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7 text-center text-lg-start text-white">
+                    <span class="hero-eyebrow mb-3 d-inline-block">
+                        <i class="bi bi-stars text-warning me-1"></i> <span data-i18n="hero_badge">CRAFTED FRESH DAILY IN MADURAI</span>
+                    </span>
+                    <h1 class="hero-title mb-3" data-i18n="hero_title">Delicious Food, Happy Moments!</h1>
+                    <p class="hero-subtitle mb-4" data-i18n="hero_subtitle">
+                        Experience artisanal recipes, customizable gourmet dishes, and lightning-fast WhatsApp ordering with live order simulation &amp; loyalty rewards.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="#menu" class="btn btn-accent btn-lg rounded-pill px-4 shadow-lg" data-i18n="hero_cta_menu">
+                            <i class="bi bi-compass me-2"></i>Explore Menu
+                        </a>
+                        <button class="btn btn-outline-light btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#reservationModal" data-i18n="hero_cta_table">
+                            <i class="bi bi-calendar2-check me-2"></i>Reserve a Table
+                        </button>
+                        <button class="btn btn-dark-glass btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#qrModal">
+                            <i class="bi bi-qr-code me-2 text-warning"></i>QR Menu
+                        </button>
+                    </div>
+
+                    <div class="row g-3 mt-4 pt-3 border-top border-light border-opacity-25 text-center text-lg-start">
+                        <div class="col-4">
+                            <h4 class="fw-bold text-warning mb-0" id="heroAvgRating">4.9 ★</h4>
+                            <small class="text-white-50" data-i18n="stat_rating">Customer Rating</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="fw-bold text-warning mb-0">30 Min</h4>
+                            <small class="text-white-50" data-i18n="stat_delivery">Express Dispatch</small>
+                        </div>
+                        <div class="col-4">
+                            <h4 class="fw-bold text-warning mb-0">100%</h4>
+                            <small class="text-white-50" data-i18n="stat_fresh">Fresh Ingredients</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Rotating Signature Dish Showcase -->
+                <div class="col-lg-5 text-center">
+                    <div class="floating-dish-wrapper mx-auto">
+                        <div class="floating-dish-ring"></div>
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Signature Gourmet Pizza" class="floating-dish-img shadow-lg">
+                        <div class="floating-badge-card top-badge">
+                            <i class="bi bi-fire text-danger fs-5"></i>
+                            <div class="text-start">
+                                <small class="d-block text-muted fw-semibold">Chef's Pick</small>
+                                <span class="fw-bold text-dark">Truffle Cheese Pizza</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge-card bottom-badge">
+                            <i class="bi bi-award-fill text-warning fs-5"></i>
+                            <div class="text-start">
+                                <small class="d-block text-muted fw-semibold">Earn Points</small>
+                                <span class="fw-bold text-dark">+25 FoodiePts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Special & Trending Highlights -->
+    <section class="py-5 section-alt scroll-target" id="specials">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="special-spotlight-card h-100 p-4 p-md-5 rounded-4 d-flex flex-column justify-content-center">
+                        <div>
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-3">
+                                <i class="bi bi-lightning-charge-fill me-1"></i> <span data-i18n="todays_special">TODAY'S CHEF SPECIAL</span>
+                            </span>
+                            <h2 class="section-heading mb-2" id="specialDishName">Royal Dum Chicken Biryani</h2>
+                            <p class="text-muted-custom mb-3" id="specialDishDesc">
+                                Slow-cooked aromatic seeraga samba rice layered with tender spiced chicken, saffron milk, caramelized onions, and raita.
+                            </p>
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <span class="fs-3 fw-bold text-accent">₹229</span>
+                                <span class="text-decoration-line-through text-muted">₹299</span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">Save ₹70</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-accent rounded-pill px-4" onclick="openCustomizeModal(3)">
+                                    <i class="bi bi-sliders me-1"></i> Customize &amp; Order
+                                </button>
+                                <button class="btn btn-outline-secondary rounded-pill px-3" onclick="toggleWishlist(3)">
+                                    <i class="bi bi-heart"></i> Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 p-4 surface-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0"><i class="bi bi-graph-up-arrow text-danger me-2"></i><span data-i18n="trending_now">Trending Now</span></h4>
+                            <span class="badge bg-danger-subtle text-danger rounded-pill px-3">Most Ordered</span>
+                        </div>
+                        <div class="row g-3" id="trendingContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Food Menu Section -->
+    <section class="py-5 scroll-target" id="menu">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="text-accent fw-bold text-uppercase small" data-i18n="menu_eyebrow">Curated Culinary Delights</span>
+                <h2 class="section-heading mt-1" data-i18n="menu_title">Our Popular Menu</h2>
+                <p class="text-muted-custom mx-auto mb-0" style="max-width: 620px;" data-i18n="menu_subtitle">
+                    Customize spice levels, extra cheese, toppings, or pizza sizes. Compare dishes side-by-side or save favorites to your wishlist.
+                </p>
+            </div>
+
+            <!-- Search, Dietary Filters, Sort & Compare Bar -->
+            <div class="menu-controls-bar p-3 p-md-4 rounded-4 shadow-sm mb-4 surface-card">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-4">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="foodSearchInput" class="form-control border-start-0 shadow-none" placeholder="Search burger, pizza, biryani, paneer...">
+                            <button class="btn btn-outline-secondary d-none" id="clearSearchBtn" type="button" aria-label="Clear Search"><i class="bi bi-x-lg"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="btn-group w-100" role="group" aria-label="Dietary Filter">
+                            <button type="button" class="btn filter-btn active text-nowrap" data-filter="all" data-i18n="filter_all">All Dishes</button>
+                            <button type="button" class="btn filter-btn text-nowrap" data-filter="veg">
+                                <span class="diet-dot veg-dot me-1"></span> <span data-i18n="filter_veg">Pure Veg</span>
+                            </button>
+                            <button type="button" class="btn filter-btn text-nowrap" data-filter="non-veg">
+                                <span class="diet-dot nonveg-dot me-1"></span> <span data-i18n="filter_nonveg">Non-Veg</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 d-flex gap-2">
+                        <select id="sortSelect" class="form-select shadow-none" aria-label="Sort Menu">
+                            <option value="default">Sort: Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating-desc">Rating: Highest First</option>
+                        </select>
+                        <button class="btn btn-outline-accent text-nowrap" data-bs-toggle="modal" data-bs-target="#compareModal" id="openCompareBtn">
+                            <i class="bi bi-columns-gap me-1"></i> Compare (<span id="compareCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton Loading Placeholder -->
+            <div class="row g-4" id="skeletonLoader">
+                <div class="col-sm-6 col-lg-3" aria-hidden="true">
+                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm surface-card h-100">
+                        <div class="skeleton-box" style="height: 205px;"></div>
+                        <div class="card-body">
+                            <div class="skeleton-line w-75 mb-2"></div>
+                            <div class="skeleton-line w-100 mb-3"></div>
+                            <div class="skeleton-line w-50"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3" aria-hidden="true">
+                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm surface-card h-100">
+                        <div class="skeleton-box" style="height: 205px;"></div>
+                        <div class="card-body">
+                            <div class="skeleton-line w-75 mb-2"></div>
+                            <div class="skeleton-line w-100 mb-3"></div>
+                            <div class="skeleton-line w-50"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 d-none d-lg-block" aria-hidden="true">
+                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm surface-card h-100">
+                        <div class="skeleton-box" style="height: 205px;"></div>
+                        <div class="card-body">
+                            <div class="skeleton-line w-75 mb-2"></div>
+                            <div class="skeleton-line w-100 mb-3"></div>
+                            <div class="skeleton-line w-50"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 d-none d-lg-block" aria-hidden="true">
+                    <div class="card border-0 rounded-4 overflow-hidden shadow-sm surface-card h-100">
+                        <div class="skeleton-box" style="height: 205px;"></div>
+                        <div class="card-body">
+                            <div class="skeleton-line w-75 mb-2"></div>
+                            <div class="skeleton-line w-100 mb-3"></div>
+                            <div class="skeleton-line w-50"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Food Menu Grid -->
+            <div class="row g-4 d-none" id="foodContainer"></div>
+
+            <!-- Empty Search State -->
+            <div class="text-center py-5 d-none" id="noResultsBox">
+                <i class="bi bi-search fs-1 text-muted"></i>
+                <h5 class="mt-3">No matching dishes found</h5>
+                <p class="text-muted">Try resetting your search keyword or switching dietary filters.</p>
+                <button class="btn btn-accent rounded-pill px-4" onclick="resetFilters()">Reset Filters</button>
+            </div>
+
+            <!-- Recently Viewed Strip -->
+            <div class="mt-5 pt-4 border-top d-none" id="recentlyViewedSection">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-accent me-2"></i><span data-i18n="recently_viewed">Recently Viewed Dishes</span></h5>
+                    <button class="btn btn-sm btn-link text-muted text-decoration-none" onclick="clearRecentlyViewed()">Clear History</button>
+                </div>
+                <div class="row g-3" id="recentlyViewedContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Order Tracking Timeline & Order History Section -->
+    <section class="py-5 section-alt scroll-target" id="tracking">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 surface-card">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <div>
+                                <span class="badge bg-info-subtle text-info border border-info-subtle mb-1">INTERACTIVE DEMO SIMULATOR</span>
+                                <h4 class="fw-bold mb-0" data-i18n="track_title">Live Order Status Timeline</h4>
+                            </div>
+                            <span class="fw-monospace small text-muted-custom" id="activeOrderId">Order #FH-2026</span>
+                        </div>
+                        <p class="small text-muted-custom mb-4">
+                            Place an order from the cart or click <strong>Simulate Next Stage</strong> below to preview the real-time customer delivery progress experience.
+                        </p>
+
+                        <div class="order-timeline mb-4" id="orderTimeline">
+                            <div class="timeline-step active" data-step="0">
+                                <div class="step-icon"><i class="bi bi-receipt"></i></div>
+                                <div class="step-label">Order Placed</div>
+                            </div>
+                            <div class="timeline-step" data-step="1">
+                                <div class="step-icon"><i class="bi bi-fire"></i></div>
+                                <div class="step-label">Preparing</div>
+                            </div>
+                            <div class="timeline-step" data-step="2">
+                                <div class="step-icon"><i class="bi bi-bag-check"></i></div>
+                                <div class="step-label">Ready for Pickup</div>
+                            </div>
+                            <div class="timeline-step" data-step="3">
+                                <div class="step-icon"><i class="bi bi-bicycle"></i></div>
+                                <div class="step-label">Out for Delivery</div>
+                            </div>
+                            <div class="timeline-step" data-step="4">
+                                <div class="step-icon"><i class="bi bi-house-heart"></i></div>
+                                <div class="step-label">Delivered</div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning border-0 d-flex align-items-center justify-content-between flex-wrap gap-2 mb-0 mt-auto">
+                            <div>
+                                <strong id="trackingStatusTitle">Status: Order Placed</strong>
+                                <div class="small" id="trackingStatusDesc">We have received your order details and notified the kitchen.</div>
+                            </div>
+                            <button class="btn btn-dark btn-sm rounded-pill px-3 text-nowrap" id="advanceTrackingBtn" onclick="advanceOrderStage()">
+                                Simulate Next Stage <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 surface-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-journal-check text-accent me-2"></i><span data-i18n="order_history">Your Order History</span></h5>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="clearOrderHistory()">Clear</button>
+                        </div>
+                        <div id="orderHistoryList" class="order-history-scroll">
+                            <p class="text-muted-custom small mb-0">No past orders yet. Complete an order in your cart to see it saved here!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Live Kitchen Showcase Gallery -->
+    <section class="py-5 overflow-hidden scroll-target" id="gallery">
+        <div class="container text-center mb-4">
+            <span class="text-accent fw-bold text-uppercase small">Visual Feast</span>
+            <h2 class="section-heading mt-1" data-i18n="gallery_title">Live Kitchen &amp; Dish Gallery</h2>
+            <p class="text-muted-custom small mb-0">Hover to pause • Click any photo to inspect in full-screen lightbox</p>
+        </div>
+
+        <div class="marquee-wrapper">
+            <div class="marquee-track" id="galleryMarquee">
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000', 'Double Smash Cheese Burger')">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+                    <div class="marquee-caption">Double Smash Burger</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000', 'Wood-Fired Margherita Pizza')">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+                    <div class="marquee-caption">Wood-Fired Pizza</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000', 'Royal Dum Biryani')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600"
+                         alt="Royal Dum Biryani"
+                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600';">
+                    <div class="marquee-caption">Royal Dum Biryani</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1000', 'Mediterranean Harvest Bowl')">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt="Salad Bowl">
+                    <div class="marquee-caption">Mediterranean Bowl</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000', 'Chef Signature Platter')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Platter">
+                    <div class="marquee-caption">Chef Signature Platter</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1000', 'Artisanal Glazed Donuts & Desserts')">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600" alt="Dessert">
+                    <div class="marquee-caption">Artisanal Desserts</div>
+                </div>
+
+                <!-- Clone set for seamless infinite scroll -->
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000', 'Double Smash Cheese Burger')">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+                    <div class="marquee-caption">Double Smash Burger</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000', 'Wood-Fired Margherita Pizza')">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+                    <div class="marquee-caption">Wood-Fired Pizza</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1563379091339-03246963d96c?w=1000', 'Royal Dum Biryani')">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" alt="Biryani">
+                    <div class="marquee-caption">Royal Dum Biryani</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=1000', 'Mediterranean Harvest Bowl')">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt="Salad Bowl">
+                    <div class="marquee-caption">Mediterranean Bowl</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000', 'Chef Signature Platter')">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" alt="Platter">
+                    <div class="marquee-caption">Chef Signature Platter</div>
+                </div>
+                <div class="marquee-item" onclick="openLightbox('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1000', 'Artisanal Glazed Donuts & Desserts')">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600" alt="Dessert">
+                    <div class="marquee-caption">Artisanal Desserts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews & Interactive 5-Star Rating Submission -->
+    <section class="py-5 section-alt scroll-target" id="reviews">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 surface-card">
+                        <h4 class="fw-bold mb-2" data-i18n="reviews_title">Customer Reviews</h4>
+                        <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-3 bg-warning-subtle">
+                            <div class="display-5 fw-bold text-dark" id="avgRatingValue">4.9</div>
+                            <div>
+                                <div class="text-warning fs-5" id="avgRatingStars">★★★★★</div>
+                                <small class="text-dark fw-medium">Based on <span id="totalReviewsCount">3</span> verified reviews</small>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold mt-3 mb-2">Write a Review</h6>
+                        <form id="reviewForm">
+                            <div class="mb-2">
+                                <label class="form-label small fw-semibold mb-1">Your Rating</label>
+                                <div class="star-rating-input fs-4 text-warning" id="starInputGroup">
+                                    <i class="bi bi-star-fill star-btn" data-rating="1"></i>
+                                    <i class="bi bi-star-fill star-btn" data-rating="2"></i>
+                                    <i class="bi bi-star-fill star-btn" data-rating="3"></i>
+                                    <i class="bi bi-star-fill star-btn" data-rating="4"></i>
+                                    <i class="bi bi-star-fill star-btn" data-rating="5"></i>
+                                </div>
+                                <input type="hidden" id="selectedRating" value="5">
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" id="reviewerName" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" id="reviewedDish" class="form-control" placeholder="Dish Ordered (e.g., Truffle Pizza)" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea id="reviewComment" class="form-control" rows="3" placeholder="Share your dining experience..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-accent w-100 rounded-pill">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="row g-3" id="reviewsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section class="py-5 scroll-target" id="contact">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <span class="text-accent fw-bold text-uppercase small">Get In Touch</span>
+                    <h2 class="section-heading mt-1">Visit or Message Us</h2>
+                    <p class="text-muted-custom">Have a catering inquiry, dietary question, or event booking? Send us a direct message.</p>
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Location</h6>
+                                <small class="text-muted-custom">42 Anna Nagar Main Road, Madurai, TN</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="contact-icon-box"><i class="bi bi-clock-fill"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Opening Hours</h6>
+                                <small class="text-muted-custom">Mon – Sun: 11:00 AM – 11:30 PM</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Direct Helpline</h6>
+                                <small class="text-muted-custom">+91 95975 93231</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 surface-card">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" id="contactName" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" id="contactEmail" class="form-control" placeholder="Your Email" required>
+                                </div>
+                                <div class="col-12">
+                                    <textarea id="contactMessage" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-accent btn-lg rounded-pill px-5 w-100">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section py-5 text-white">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <h4 class="fw-bold text-warning mb-1"><i class="bi bi-fire me-1"></i>FoodieHub</h4>
+                    <p class="text-white-50 mb-0">Artisanal Dining • Smart Ordering • Loyalty Rewards</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="d-inline-flex flex-wrap justify-content-center gap-2 mb-2">
+                        <button class="btn btn-sm btn-outline-warning rounded-pill" data-bs-toggle="modal" data-bs-target="#qrModal">
+                            <i class="bi bi-qr-code me-1"></i> Scan Digital Menu
+                        </button>
+                        <button class="btn btn-sm btn-outline-light rounded-pill" data-bs-toggle="modal" data-bs-target="#loyaltyModal">
+                            <i class="bi bi-award me-1"></i> Rewards Club
+                        </button>
+                    </div>
+                    <p class="small text-white-50 mb-0">© 2026 FoodieHub Restaurant. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Chat Button -->
+    <a href="https://wa.me/919597593231?text=Hello%20FoodieHub!%20I%20would%20like%20to%20inquire%20about%20your%20menu." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- ==================== OFFCANVAS & MODALS ==================== -->
+
+    <!-- 1. Slide-Out Cart Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-bag-heart-fill text-accent me-2"></i>Your Order Bag</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+            <div class="border-top pt-3 mt-3">
+                <div class="mb-2">
+                    <label class="form-label small fw-bold mb-1"><i class="bi bi-truck me-1 text-accent"></i>Delivery Distance Zone</label>
+                    <select id="deliveryZoneSelect" class="form-select form-select-sm" onchange="renderCart()">
+                        <option value="0">Store Pickup — FREE (₹0)</option>
+                        <option value="25" selected>Within 3 km — ₹25</option>
+                        <option value="45">3 km – 7 km — ₹45</option>
+                        <option value="70">7 km – 12 km — ₹70</option>
+                    </select>
+                </div>
+
+                <div class="input-group input-group-sm mb-2">
+                    <input type="text" id="promoCodeInput" class="form-control text-uppercase" placeholder="Promo code (try FOODIE10)">
+                    <button class="btn btn-dark" type="button" onclick="applyPromoCode()">Apply</button>
+                </div>
+                <div id="promoStatusMsg" class="small mb-2"></div>
+
+                <div class="form-check form-switch mb-2 bg-warning-subtle p-2 ps-5 rounded-3">
+                    <input class="form-check-input" type="checkbox" id="redeemPointsSwitch" onchange="renderCart()">
+                    <label class="form-check-label small fw-semibold text-dark" for="redeemPointsSwitch">
+                        Redeem <span id="redeemablePointsLabel">0</span> pts (-₹<span id="redeemableDiscountLabel">0</span>)
+                    </label>
+                </div>
+
+                <div class="small border-top pt-2">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Subtotal:</span>
+                        <span class="fw-semibold">₹<span id="cartSubtotal">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Delivery Charge:</span>
+                        <span class="fw-semibold">₹<span id="cartDeliveryFee">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1 text-success" id="promoDiscountRow" style="display:none !important;">
+                        <span>Promo Discount (10%):</span>
+                        <span>-₹<span id="cartPromoDiscount">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1 text-success" id="pointsDiscountRow" style="display:none !important;">
+                        <span>Loyalty Points Discount:</span>
+                        <span>-₹<span id="cartPointsDiscount">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between fs-5 fw-bold border-top pt-2 mt-1">
+                        <span>Total Payable:</span>
+                        <span class="text-accent">₹<span id="cartGrandTotal">0</span></span>
+                    </div>
+                    <div class="text-end text-success small fw-semibold mt-1">
+                        <i class="bi bi-award-fill"></i> You'll earn +<span id="earnedPointsPreview">0</span> FoodiePts!
+                    </div>
+                </div>
+
+                <button class="btn btn-success w-100 rounded-pill py-2 fw-bold mt-3 shadow-sm" onclick="placeWhatsAppOrder()">
+                    <i class="bi bi-whatsapp me-2"></i>Order via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Wishlist Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-heart-fill text-danger me-2"></i>Saved Wishlist</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistContainer">
+            <p class="text-muted text-center mt-5">Your wishlist is empty. Tap the heart icon on any dish to save it!</p>
+        </div>
+    </div>
+
+    <!-- 3. Food Customization Modal -->
+    <div class="modal fade" id="customizeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow surface-card">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="custDishTitle">Customize Dish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3 section-alt">
+                        <img id="custDishImg" src="" alt="Dish" class="rounded-3 object-fit-cover" style="width: 72px; height: 72px;">
+                        <div>
+                            <p class="small text-muted-custom mb-1" id="custDishDesc"></p>
+                            <span class="badge bg-warning text-dark">Base Price: ₹<span id="custBasePrice">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3" id="pizzaSizeGroup">
+                        <label class="form-label fw-bold small text-uppercase">Select Pizza Size</label>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="pizzaSize" id="sizeSmall" value="Small" data-extra="0" checked onchange="updateCustomPrice()">
+                                <label class="btn btn-outline-secondary w-100 btn-sm py-2" for="sizeSmall">Small<br><small>+₹0</small></label>
+                            </div>
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="pizzaSize" id="sizeMedium" value="Medium" data-extra="80" onchange="updateCustomPrice()">
+                                <label class="btn btn-outline-secondary w-100 btn-sm py-2" for="sizeMedium">Medium<br><small>+₹80</small></label>
+                            </div>
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="pizzaSize" id="sizeLarge" value="Large" data-extra="150" onchange="updateCustomPrice()">
+                                <label class="btn btn-outline-secondary w-100 btn-sm py-2" for="sizeLarge">Large<br><small>+₹150</small></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Add-Ons &amp; Extra Toppings</label>
+                        <div class="form-check p-2 border rounded-3 mb-2 ps-5">
+                            <input class="form-check-input cust-addon" type="checkbox" value="Extra Cheese" data-price="40" id="addonCheese" onchange="updateCustomPrice()">
+                            <label class="form-check-label d-flex justify-content-between w-100 pe-2" for="addonCheese">
+                                <span>🧀 Extra Mozzarella Cheese</span>
+                                <span class="fw-bold text-accent">+₹40</span>
+                            </label>
+                        </div>
+                        <div class="form-check p-2 border rounded-3 mb-2 ps-5">
+                            <input class="form-check-input cust-addon" type="checkbox" value="Extra Toppings" data-price="50" id="addonToppings" onchange="updateCustomPrice()">
+                            <label class="form-check-label d-flex justify-content-between w-100 pe-2" for="addonToppings">
+                                <span>🍄 Gourmet Extra Toppings (Olives, Jalapeños &amp; Herbs)</span>
+                                <span class="fw-bold text-accent">+₹50</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Spice Level</label>
+                        <select id="spiceLevelSelect" class="form-select">
+                            <option value="Mild">🌿 Mild (Kid Friendly)</option>
+                            <option value="Medium" selected>🌶️ Medium (Signature Balance)</option>
+                            <option value="Spicy">🔥 Spicy (South Indian Kick)</option>
+                            <option value="Extra Hot">🌋 Extra Hot (Fiery Chef Special)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-accent w-100 rounded-pill py-2 fw-bold" id="confirmCustomAddBtn">
+                        Add to Cart — ₹<span id="custCalculatedPrice">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Food Comparison Modal -->
+    <div class="modal fade" id="compareModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow surface-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-columns-gap text-accent me-2"></i>Side-by-Side Dish Comparison</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="compareModalBody">
+                    <p class="text-muted text-center py-4">Select up to 3 dishes using the "Compare" checkbox on menu cards.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="clearCompare()">Clear Selection</button>
+                    <button class="btn btn-sm btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Loyalty Rewards Program Modal -->
+    <div class="modal fade" id="loyaltyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow surface-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-award-fill text-warning me-2"></i>FoodieHub Rewards Club</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="loyalty-card-banner p-4 rounded-4 text-white mb-3">
+                        <span class="badge bg-warning text-dark fw-bold mb-2" id="modalTierBadge">SILVER MEMBER</span>
+                        <h2 class="display-5 fw-bold mb-0"><span id="modalPointsBalance">150</span> <small class="fs-6">Pts</small></h2>
+                        <p class="small text-white-50 mb-0">10 Points = ₹1 Instant Cart Discount</p>
+                    </div>
+                    <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar bg-warning" id="tierProgressBar" role="progressbar" style="width: 30%;"></div>
+                    </div>
+                    <p class="small text-muted-custom mb-3" id="tierProgressText">Earn 350 more points to unlock Gold Tier!</p>
+
+                    <div class="row g-2 text-start small">
+                        <div class="col-4">
+                            <div class="p-2 border rounded-3 h-100">
+                                <strong class="d-block">🥈 Silver</strong>
+                                <span class="text-muted-custom">0 – 499 pts<br>10% earn rate</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 border rounded-3 h-100">
+                                <strong class="d-block text-warning">🥇 Gold</strong>
+                                <span class="text-muted-custom">500 – 999 pts<br>15% earn rate</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 border rounded-3 h-100">
+                                <strong class="d-block text-info">💎 Platinum</strong>
+                                <span class="text-muted-custom">1000+ pts<br>20% earn rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. QR Code Digital Menu Modal -->
+    <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow text-center surface-card">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h6 class="modal-title fw-bold w-100">Scan Table QR Menu</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 bg-white rounded-4 d-inline-block shadow-sm mb-3">
+                        <img id="qrCodeImage" src="" alt="FoodieHub Menu QR Code" width="190" height="190">
+                    </div>
+                    <p class="small text-muted-custom mb-3">
+                        Scan with your smartphone camera to open the live digital menu directly at your table.
+                    </p>
+                    <a href="#menu" class="btn btn-accent btn-sm rounded-pill px-4" data-bs-dismiss="modal">Open Menu Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Table Reservation Modal -->
+    <div class="modal fade" id="reservationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow surface-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-calendar2-heart text-accent me-2"></i>Reserve a Dining Table</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reservationForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Full Name</label>
+                            <input type="text" id="resName" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Guests</label>
+                                <select id="resGuests" class="form-select">
+                                    <option value="2 People">2 People</option>
+                                    <option value="4 People" selected>4 People</option>
+                                    <option value="6 People">6 People</option>
+                                    <option value="8+ Family">8+ Family</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-semibold">Date</label>
+                                <input type="date" id="resDate" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Preferred Time Slot</label>
+                            <select id="resTime" class="form-select">
+                                <option value="1:00 PM (Lunch)">1:00 PM (Lunch)</option>
+                                <option value="7:30 PM (Dinner)" selected>7:30 PM (Dinner)</option>
+                                <option value="9:00 PM (Late Dinner)">9:00 PM (Late Dinner)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 rounded-pill fw-bold">
+                            <i class="bi bi-whatsapp me-2"></i>Confirm Booking on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Full-Screen Image Lightbox Modal -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
+                <div class="modal-header border-0">
+                    <h6 class="modal-title" id="lightboxTitle">Dish Preview</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0 text-center">
+                    <img id="lightboxImg" src="" alt="Preview" class="img-fluid w-100" style="max-height: 75vh; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3" id="toastContainer" style="z-index: 1090;"></div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
